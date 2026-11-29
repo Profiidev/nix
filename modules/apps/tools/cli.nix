@@ -54,7 +54,6 @@
       sops
       pam_u2f
       libfido2
-      haskellPackages.hashable
       cachix
       fish
       hibernation

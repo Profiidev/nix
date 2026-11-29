@@ -22,7 +22,6 @@ in
       postgresql
       git-cliff
       act
-      maven
       sea-orm-cli
       wasm-pack
       ldproxy
