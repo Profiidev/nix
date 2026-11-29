@@ -43,7 +43,6 @@
           android-tools
           scrcpy
           sdkmanager
-          virtualgl
         ])
       else
         [ ]

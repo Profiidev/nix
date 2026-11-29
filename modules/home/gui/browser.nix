@@ -68,7 +68,6 @@ in
     google-chrome
     firefox-bin
     brave
-    chromium
   ];
 
   xdg = {

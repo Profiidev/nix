@@ -16,7 +16,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    cudatoolkit
     libnvidia-container
     egl-wayland
     cudaPackages.cuda_nvrtc
@@ -25,7 +24,7 @@
   ];
 
   programs.nix-ld.libraries = [
-    config.boot.kernelPackages.nvidia_x11.lib32
+    config.hardware.nvidia.package.lib32
   ];
 
   hardware.nvidia-container-toolkit.enable = true;

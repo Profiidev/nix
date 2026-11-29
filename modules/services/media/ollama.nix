@@ -1,11 +1,6 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    comfy-desktop
-    lmstudio
-  ];
-
   services.ollama = {
     enable = true;
     package = pkgs.ollama-cuda;
