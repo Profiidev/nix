@@ -5,7 +5,7 @@
     virt-manager
     libvirt
     virt-manager
-    qemu
+    qemu_kvm
     quickemu
     uefi-run
     swtpm
