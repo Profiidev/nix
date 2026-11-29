@@ -40,6 +40,13 @@
   ];
   hardware.cpu.intel.updateMicrocode = true;
 
+  # btintel_pcie often fails its suspend/hibernate callback with -EBUSY ("Timeout on alive
+  # interrupt for D2 entry"). That aborts the hibernate stage of suspend-then-hibernate,
+  # logind re-suspends every 30s with the lid closed, and the battery drains.
+  # Unload the driver for the whole sleep cycle instead.
+  powerManagement.powerDownCommands = "${pkgs.kmod}/bin/modprobe -r btintel_pcie || true";
+  powerManagement.resumeCommands = "${pkgs.kmod}/bin/modprobe btintel_pcie || true";
+
   # MSI's BIOS bootloader rejects Intel's generic ish_ptl.bin, so ship MSI's ISH firmware
   # under the vendor-specific name (standard CRC32 of sys_vendor) the kernel tries first.
   # Without it there are no ISH sensors and no tablet mode.
