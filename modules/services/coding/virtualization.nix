@@ -5,7 +5,7 @@
     virt-manager
     libvirt
     virt-manager
-    qemu
+    qemu_kvm
     quickemu
     uefi-run
     swtpm
@@ -40,8 +40,6 @@
 
   # device-bound: started by vboxnet0 device appearing; restart on switch races interface removal
   systemd.services.network-addresses-vboxnet0.restartIfChanged = false;
-
-  virtualisation.waydroid.enable = true;
 
   boot.binfmt.emulatedSystems = [
     "aarch64-linux"

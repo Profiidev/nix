@@ -22,7 +22,6 @@ in
       postgresql
       git-cliff
       act
-      maven
       sea-orm-cli
       wasm-pack
       ldproxy
@@ -40,7 +39,7 @@ in
       pnpm
       llvmPackages.lld
       wasm-bindgen-cli
-      clang.cc
+      clang-tools
     ]
     ++ (
       if isLinux then

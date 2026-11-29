@@ -30,7 +30,7 @@
       # Protobuf
       protobuf
       # Odin
-      odin
+      # odin
       # Gleam
       gleam
       beamPackages.erlang
@@ -43,7 +43,6 @@
           android-tools
           scrcpy
           sdkmanager
-          virtualgl
         ])
       else
         [ ]

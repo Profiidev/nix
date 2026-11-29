@@ -1,4 +1,4 @@
-{ pkgs, isLinux, ... }:
+{ pkgs, ... }:
 
 {
   home.packages =
@@ -33,13 +33,5 @@
       nixfmt
       actions-languageserver
       gitlab-ci-ls
-    ]
-    ++ (
-      if isLinux then
-        [
-          csharp-ls
-        ]
-      else
-        [ ]
-    );
+    ];
 }

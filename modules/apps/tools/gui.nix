@@ -16,7 +16,6 @@
     ]
     ++ lib.optionals isLinux [
       wl-clipboard
-      claude-desktop
       disktree
     ];
 }

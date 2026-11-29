@@ -54,7 +54,6 @@
       sops
       pam_u2f
       libfido2
-      haskellPackages.hashable
       cachix
       fish
       hibernation
@@ -94,8 +93,13 @@
       {
         man.cache.enable = lib.mkForce false;
         nixos.enable = false;
+        doc.enable = false;
       }
     else
       { }
   );
+
+  services = lib.optionalAttrs isLinux {
+    speechd.enable = false; # pulls mbrola voices (~0.7 GB)
+  };
 }
