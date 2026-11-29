@@ -53,7 +53,12 @@ in
     (builtins.concatMap collectFlakeInputs (builtins.attrValues inputs))
     ++ (builtins.attrValues inputs.custom-nixpkgs.sources.${pkgs.stdenv.hostPlatform.system});
 
+  # Determinate Nix CLI only (no determinate-nixd daemon), for parallel eval
+  nix.package = pkgs.determinate-nix;
+
   nix.settings = {
+    eval-cores = 0; # all cores
+    lazy-trees = true;
     experimental-features = [
       "nix-command"
       "flakes"
