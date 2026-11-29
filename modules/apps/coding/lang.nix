@@ -30,11 +30,11 @@
       # Protobuf
       protobuf
       # Odin
-      # odin
+      #odin
       # Gleam
-      gleam
-      beamPackages.erlang
-      rebar
+      #gleam
+      #beamPackages.erlang
+      #rebar
     ]
     ++ (
       if isLinux then
