@@ -28,6 +28,8 @@
   ];
 
   hardware.nvidia-container-toolkit.enable = true;
+  # driver updates fail NVML until reboot loads the new kernel module; generator runs again at boot
+  systemd.services.nvidia-container-toolkit-cdi-generator.restartIfChanged = false;
 
   hardware.graphics = {
     enable = true;

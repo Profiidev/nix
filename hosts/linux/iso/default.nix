@@ -12,9 +12,9 @@ let
 in
 {
   imports = lib.flatten [
-    "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
-    #"${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix"
-    "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/channel.nix"
+    "${inputs.nixpkgs-unstable}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+    #"${inputs.nixpkgs-unstable}/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix"
+    "${inputs.nixpkgs-unstable}/nixos/modules/installer/cd-dvd/channel.nix"
     # This is overkill but I want my core home level utils if I need to use the iso environment for recovery purpose
     inputs.home-manager.nixosModules.home-manager
     (map lib.custom.relativeToRoot [

@@ -21,6 +21,9 @@ in
     inputs.home-manager.${platformModules}.home-manager
   ];
 
+  # users get fish as login shell below
+  programs.fish.enable = true;
+
   users = {
     users = lib.foldl (
       acc: spec:
