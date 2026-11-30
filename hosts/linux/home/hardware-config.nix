@@ -69,9 +69,8 @@
 
   services.tailscale = {
     useRoutingFeatures = "both";
-    # 192.168.178.0/24 minus this host (.22), so LAN clients reach it directly
     extraSetFlags = [
-      "--advertise-routes=192.168.178.0/28,192.168.178.16/30,192.168.178.20/31,192.168.178.23/32,192.168.178.24/29,192.168.178.32/27,192.168.178.64/26,192.168.178.128/25"
+      "--advertise-routes=192.168.178.0/24"
     ];
   };
 }

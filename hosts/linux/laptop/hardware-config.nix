@@ -84,4 +84,18 @@
   hostSpec.hyprlandHiDpiFix = true;
 
   services.corona-greeter.settings.monitor = "eDP-1";
+
+  # home advertises 192.168.178.0/24 via Tailscale; on the home LAN, prefer the
+  # direct route so replies don't go out tailscale0. suppress_prefixlength 0 skips
+  # the default route, so away from home the subnet route still applies.
+  systemd.services.lan-bypass-tailscale = {
+    after = [ "network.target" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.iproute2}/bin/ip rule add to 192.168.178.0/24 lookup main suppress_prefixlength 0 priority 5200";
+      ExecStop = "${pkgs.iproute2}/bin/ip rule del to 192.168.178.0/24 lookup main suppress_prefixlength 0 priority 5200";
+    };
+  };
 }
