@@ -99,3 +99,11 @@ in
     }
   ) { } config.hostSpec.users;
 }
+// lib.optionalAttrs isLinux {
+  # sops writes keys.txt as the user, but parent dirs would otherwise be root-owned on first setup
+  systemd.tmpfiles.rules = lib.concatMap (spec: [
+    "d ${home spec}/.config 0755 ${spec.username} users -"
+    "d ${home spec}/.config/sops 0755 ${spec.username} users -"
+    "d ${home spec}/.config/sops/age 0755 ${spec.username} users -"
+  ]) config.hostSpec.users;
+}
