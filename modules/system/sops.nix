@@ -40,7 +40,7 @@ in
         // {
           # These age keys are are unique for the user on each host and are generated on their own (i.e. they are not derived
           # from an ssh key).
-          "keys/age_${spec.secrets_user}" = {
+          "keys/age_${spec.username}" = {
             owner = config.users.users.${spec.username}.name;
             #inherit (config.users.users.${spec.username}) group;
             # We need to ensure the entire directory structure is that of the user...
@@ -48,7 +48,7 @@ in
             key = "keys/age";
           };
           # extract password/username to /run/secrets-for-users/ so it can be used to create the user
-          "passwords/${spec.secrets_user}" = {
+          "passwords/${spec.username}" = {
             sopsFile = "${sopsFolder}/shared.yaml";
             neededForUsers = true;
           };
@@ -56,7 +56,7 @@ in
         // (
           if isLinux then
             {
-              "yubikey/login/${config.hostSpec.hostname}/${spec.secrets_user}" = lib.mkIf (spec.use_yubikey) {
+              "yubikey/login/${config.hostSpec.hostname}/${spec.username}" = lib.mkIf (spec.use_yubikey) {
                 owner = config.users.users.${spec.username}.name;
                 #inherit (config.users.users.${spec.username}) group;
 
