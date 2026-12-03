@@ -10,6 +10,7 @@
   imports = with self.modules; [
     inputs.nixos-wsl.nixosModules.default
 
+    ./cntlm.nix
     ./hardware-config.nix
     ../../spec.nix
 
@@ -39,8 +40,6 @@
     zed-editor
     netcat
   ];
-
-  networking.proxy = inputs.nix-secrets.wsl.proxy;
 
   networking.hostName = config.hostSpec.hostname;
 
