@@ -90,6 +90,11 @@ in
       default = false;
       description = "Whether to apply the HiDPI fix for Hyprland";
     };
+    use_local_cache = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Use the local cache from home host";
+    };
   };
 
   # Used for home-manager configuration and is automatically set in user profiles. DO NOT set manually.

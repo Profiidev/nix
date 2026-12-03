@@ -45,6 +45,7 @@
 
   hostSpec = {
     hostname = "nixos";
+    use_local_cache = false;
     users = [
       inputs.nix-secrets.users.nixos
       {
