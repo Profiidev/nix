@@ -400,10 +400,10 @@
     },
     "nix-secrets": {
       "locked": {
-        "lastModified": 1796286387,
-        "narHash": "sha256-GkOy0hq2u4gsReKjQJB41D+O01mKYidYUsvLV/qQCss=",
+        "lastModified": 1796289983,
+        "narHash": "sha256-nDXQDc5dWpTe6FPCD3QNEcxDQetOtjYexbz3CgYeQ/4=",
         "ref": "main",
-        "rev": "fff18f7859ae1c7f9e991ac16817e4bfd22c0c96",
+        "rev": "5da0988517e129a385060e5fa4f38fa6419bc05a",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/ProfiiDev/nix-secrets.git"
