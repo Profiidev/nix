@@ -3,6 +3,7 @@
   config,
   inputs,
   isLinux,
+  pkgs,
   ...
 }:
 
@@ -17,6 +18,16 @@ let
       (if user.username == "root" then "/root" else "/home/${user.username}")
     else
       "/Users/${user.username}";
+
+  # Post-quantum (ML-KEM-768 + X25519) host key, created on first activation if missing
+  pqKeyFile = "/var/lib/sops-nix/key.txt";
+  generatePqKey = ''
+    if [[ ! -f ${pqKeyFile} ]]; then
+      echo generating post-quantum age key...
+      mkdir -p ${dirOf pqKeyFile}
+      ${pkgs.age}/bin/age-keygen -pq -o ${pqKeyFile}
+    fi
+  '';
 in
 {
   imports = [
@@ -28,6 +39,10 @@ in
     validateSopsFiles = false;
 
     age = {
+      keyFile = pqKeyFile;
+      # sops-nix only wires generate-age-key into activation ordering on NixOS; overridden below to use -pq
+      generateKey = isLinux;
+      # shortcut: ssh-derived X25519 key kept during PQ migration, set to [ ] once .sops.yaml has no ssh-derived host keys
       sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     };
   };
@@ -97,7 +112,14 @@ in
           mkdir -p ${keyFolder} || true
         '';
     }
-  ) { } config.hostSpec.users;
+  ) (
+    if isLinux then
+      # upstream generate-age-key runs plain age-keygen (X25519 only)
+      { generate-age-key = lib.mkForce (lib.stringAfter [ ] generatePqKey); }
+    else
+      # sops-nix runs its install script in postActivation (mkAfter)
+      { postActivation.text = lib.mkBefore generatePqKey; }
+  ) config.hostSpec.users;
 }
 // lib.optionalAttrs isLinux {
   # sops writes keys.txt as the user, but parent dirs would otherwise be root-owned on first setup

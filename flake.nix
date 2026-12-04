@@ -37,13 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-unstable";
-      };
-    };
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs = {
@@ -61,7 +54,6 @@
     inputs@{
       self,
       nixpkgs-unstable,
-      nix-darwin,
       ...
     }:
     let
@@ -88,20 +80,6 @@
             modules = [ ./hosts/linux/${host} ];
           };
         }) (nixpkgs-unstable.lib.attrNames (builtins.readDir ./hosts/linux))
-      );
-
-      # https://nix-darwin.github.io/nix-darwin/manual/index.html
-      darwinConfigurations = builtins.listToAttrs (
-        map (host: {
-          name = host;
-          value = nix-darwin.lib.darwinSystem {
-            specialArgs = specialArgs nixpkgs-unstable // {
-              inherit host;
-              isLinux = false;
-            };
-            modules = [ ./hosts/mac/${host} ];
-          };
-        }) (nixpkgs-unstable.lib.attrNames (builtins.readDir ./hosts/mac))
       );
     };
 }

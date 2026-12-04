@@ -147,6 +147,10 @@ function nixos_anywhere() {
 	# Set the correct permissions so sshd will accept the key
 	chmod 600 "$temp/$persist_dir/etc/ssh/ssh_host_ed25519_key"
 
+	green "Preparing a post-quantum sops age key for $target_hostname."
+	install -d -m755 "$temp/$persist_dir/var/lib/sops-nix"
+	age-keygen -pq -o "$temp/$persist_dir/var/lib/sops-nix/key.txt"
+
 	green "Adding ssh host fingerprint at $target_destination to ~/.ssh/known_hosts"
 	# This will fail if we already know the host, but that's fine
 	ssh-keyscan -p "$ssh_port" "$target_destination" | grep -v '^#' >>~/.ssh/known_hosts || true
@@ -202,20 +206,23 @@ function nixos_anywhere() {
 }
 
 function sops_generate_host_age_key() {
-	green "Generating an age key based on the new ssh_host_ed25519_key"
+	local key_file="$temp/$persist_dir/var/lib/sops-nix/key.txt"
+	if [ -f "$key_file" ]; then
+		green "Reading the post-quantum age key prepared for the install"
+		host_age_key=$(age-keygen -y "$key_file")
+	else
+		# Key gets created by sops-nix activation (modules/system/sops.nix) on the target
+		green "Reading the post-quantum age key from $target_hostname"
+		host_age_key=$($ssh_root_cmd -q "nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#age -c age-keygen -y /var/lib/sops-nix/key.txt" | tr -d '\r') || {
+			red "Failed to read /var/lib/sops-nix/key.txt. Host down or not rebuilt with the post-quantum sops config yet?"
+			exit 1
+		}
+	fi
 
-	# Get the SSH key
-	target_key=$(ssh-keyscan -p "$ssh_port" -t ssh-ed25519 "$target_destination" 2>&1 | grep ssh-ed25519 | cut -f2- -d" ") || {
-		red "Failed to get ssh key. Host down or maybe SSH port now changed?"
-		exit 1
-	}
-
-	host_age_key=$(echo "$target_key" | ssh-to-age)
-
-	if grep -qv '^age1' <<<"$host_age_key"; then
-		red "The result from generated age key does not match the expected format."
-		yellow "Result: $host_age_key"
-		yellow "Expected format: age10000000000000000000000000000000000000000000000000000000000"
+	if [[ $host_age_key != age1pq1* ]]; then
+		red "The host age key does not match the expected format."
+		yellow "Result: ${host_age_key:0:40}"
+		yellow "Expected format: age1pq1..."
 		exit 1
 	fi
 
@@ -249,7 +256,7 @@ if yes_or_no "Run nixos-anywhere installation?"; then
 fi
 
 updated_age_keys=0
-if yes_or_no "Generate host (ssh-based) age key?"; then
+if yes_or_no "Generate host (post-quantum) age key?"; then
 	sops_generate_host_age_key
 	updated_age_keys=1
 fi

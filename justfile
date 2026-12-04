@@ -46,9 +46,9 @@ rebuild-update: update rebuild
 diff:
   git diff ':!flake.lock'
 
-# Generate a new age key
+# Generate a new post-quantum age key
 age-key:
-  nix-shell -p age --run "age-keygen"
+  nix-shell -p age --run "age-keygen -pq"
 
 # Check if sops-nix activated successfully
 check-sops:
@@ -115,6 +115,13 @@ sops-update-user-age-key USER HOST KEY:
 # Update an existing host age key anchor or add a new one
 sops-update-host-age-key HOST KEY:
   just sops-update-age-key hosts {{HOST}} {{KEY}}
+
+# PQ migration: add <HOST>_pq from this host's /var/lib/sops-nix/key.txt to .sops.yaml next to every <HOST> reference
+sops-add-pq-host-key HOST=`hostname`:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source {{HELPERS_PATH}}
+    sops_add_pq_age_key hosts {{HOST}} "$(sudo cat /var/lib/sops-nix/key.txt | age-keygen -y)"
 
 # Automatically create creation rules entries for a <host>.yaml file for host-specific secrets
 sops-add-host-creation-rules USER HOST:

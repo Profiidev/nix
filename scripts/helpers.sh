@@ -139,7 +139,7 @@ function sops_generate_user_age_key() {
 	target_hostname="$2"
 	key_name="${target_user}_${target_hostname}"
 	green "Age key does not exist. Generating."
-	user_age_key=$(age-keygen)
+	user_age_key=$(age-keygen -pq)
 	readarray -t entries <<<"$user_age_key"
 	age_secret_key=${entries[2]}
 	public_key=$(echo "${entries[1]}" | rg key: | cut -f2 -d: | xargs)
@@ -175,5 +175,23 @@ function sops_setup_user_age_key() {
 		sops --config "$config" --set "$(echo '["keys"]["age"] "'$age_secret_key'"')" "$secret_file"
 	else
 		green "Age key already exists for ${target_hostname}"
+	fi
+}
+
+# Migration helper: adds <keyname>_pq next to every creation rule that references <keyname>.
+# args: field (hosts|users), keyname, post-quantum public key
+function sops_add_pq_age_key() {
+	# distinct names: sops_update_age_key assigns the globals field/keyname/key
+	local pq_field="$1" base_name="$2" pq_key="$3"
+	local pq_name="${base_name}_pq"
+
+	if [[ $pq_key != age1pq1* ]]; then
+		red "Expected a post-quantum recipient (age1pq1...), got: ${pq_key:0:12}..."
+		exit 1
+	fi
+
+	sops_update_age_key "$pq_field" "$pq_name" "$pq_key"
+	if [[ -z $(yq ".creation_rules[].key_groups[].age[] | select(alias == \"$pq_name\")" "$SOPS_FILE") ]]; then
+		yq -i "(.creation_rules[].key_groups[].age | select(any_c(alias == \"$base_name\"))) |= (. + [\"\"] | .[-1] alias = \"$pq_name\")" "$SOPS_FILE"
 	fi
 }
