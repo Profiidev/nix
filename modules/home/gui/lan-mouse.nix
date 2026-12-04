@@ -13,13 +13,13 @@ let
       hostname = "100.108.113.101";
       position = "left";
       name = "laptop";
-      fingerprint = "5d:36:ce:43:a1:d2:89:fb:8c:e1:9e:33:88:b6:16:a5:d4:0c:7c:96:91:65:d1:c4:5e:f1:77:bf:d6:ef:86:52";
+      fingerprint = "c4:df:be:cd:db:ed:dc:8d:92:9b:5b:09:0d:8f:da:06:df:b2:22:1d:e4:3d:3c:20:d2:15:7a:f1:24:e5:ec:01";
     };
     laptop = {
       hostname = "100.119.60.4";
       position = "right";
       name = "home";
-      fingerprint = "6f:ec:08:dd:3f:03:9f:17:eb:10:ac:6d:0a:f2:ca:7b:f3:55:d4:4b:a5:78:43:79:66:6c:61:17:da:a7:fe:59";
+      fingerprint = "6d:93:7a:dd:ab:95:69:6c:d0:d3:dc:44:30:71:ae:22:cf:63:29:8e:d1:e1:fd:d8:da:ec:06:f6:2e:29:94:14";
     };
   };
   peer = peers.${hostSpec.hostname} or null;
