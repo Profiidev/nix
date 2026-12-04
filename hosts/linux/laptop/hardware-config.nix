@@ -45,7 +45,10 @@
   # logind re-suspends every 30s with the lid closed, and the battery drains.
   # Unload the driver for the whole sleep cycle instead.
   powerManagement.powerDownCommands = "${pkgs.kmod}/bin/modprobe -r btintel_pcie || true";
-  powerManagement.resumeCommands = "${pkgs.kmod}/bin/modprobe btintel_pcie || true";
+  # Reload detached and delayed: right after resume the controller can still be in "lockdown",
+  # the probe oopses and modprobe hangs in D state, which would block sleep-actions.service
+  # and the whole systemd job queue (and with it every later nixos-rebuild).
+  powerManagement.resumeCommands = "${pkgs.systemd}/bin/systemd-run --no-block ${pkgs.bash}/bin/sh -c 'sleep 5; ${pkgs.kmod}/bin/modprobe btintel_pcie'";
 
   # MSI's BIOS bootloader rejects Intel's generic ish_ptl.bin, so ship MSI's ISH firmware
   # under the vendor-specific name (standard CRC32 of sys_vendor) the kernel tries first.
