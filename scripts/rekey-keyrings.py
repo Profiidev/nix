@@ -9,8 +9,9 @@ import sys
 
 from gi.repository import Gio, GLib
 
-old = open(f"/run/secrets/keyring_password_{os.environ['USER']}", "rb").read()
-new = sys.stdin.buffer.read()
+# keyring.nix feeds the daemon "$(cat file)", which drops trailing newlines
+old = open(f"/run/secrets/keyring_password_{os.environ['USER']}", "rb").read().rstrip(b"\n")
+new = sys.stdin.buffer.read().rstrip(b"\n")
 if not new:
     sys.exit("empty new password on stdin")
 
