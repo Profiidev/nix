@@ -42,8 +42,8 @@ in
       keyFile = pqKeyFile;
       # sops-nix only wires generate-age-key into activation ordering on NixOS; overridden below to use -pq
       generateKey = isLinux;
-      # shortcut: ssh-derived X25519 key kept during PQ migration, set to [ ] once .sops.yaml has no ssh-derived host keys
-      sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+      # post-quantum key only; ssh host keys are not quantum-safe
+      sshKeyPaths = [ ];
     };
   };
 
