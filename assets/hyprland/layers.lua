@@ -73,3 +73,12 @@ hl.window_rule({
     suppress_event = "activate",
     group = "unset"
 })
+
+-- Proton games outside Steam (umu-run in gamescope): pad input never reaches Hyprland,
+-- so hold idle off while the window exists, as Steam's own inhibit does
+hl.window_rule({
+    match = {
+        class = "^(gamescope)$",
+    },
+    idle_inhibit = "always",
+})
