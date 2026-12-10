@@ -248,6 +248,18 @@
         }
       ]
     },
+    "Vue.js": {
+      "prettier": {
+        "allowed": false
+      },
+      "formatter": [
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        }
+      ]
+    },
     "Svelte": {
       "prettier": {
         "allowed": false
