@@ -112,6 +112,8 @@ let
     name = "rescue-overlay-initrd";
     compressor = "zstd";
     compressorArgs = [ "-19" ];
+    # callPackage would otherwise auto-fill this with the unrelated pkgs.symlinks package.
+    symlinks = { };
     contents = [
       # Copied at their store paths: ExecStart and the script reference them directly.
       { source = lockScript; }
