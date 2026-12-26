@@ -13,6 +13,7 @@
       xkill
       zathura
       rpi-imager
+      rustdesk-flutter
     ]
     ++ lib.optionals isLinux [
       wl-clipboard
