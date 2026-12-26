@@ -57,6 +57,7 @@
       cachix
       fish
       hibernation
+      kuiper
       socat
     ]
     ++ (
