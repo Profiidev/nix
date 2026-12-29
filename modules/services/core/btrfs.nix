@@ -11,6 +11,11 @@
   systemd.services."btrfs-scrub@".serviceConfig.ExecStart =
     lib.mkForce "${pkgs.btrfs-progs}/bin/btrfs scrub start -B --limit 150M %f";
 
+  # Root is mounted with discard=async, so a periodic full trim is redundant. On this Phison
+  # DRAM-less drive a full fstrim keeps a discard in flight for ~1h and stalls all other I/O;
+  # it also collided with the weekly scrub, since both persistent timers catch up at boot/resume.
+  services.fstrim.enable = false;
+
   environment.systemPackages = with pkgs; [
     btrfs-assistant
   ];
