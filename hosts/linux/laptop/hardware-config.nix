@@ -48,7 +48,8 @@
   # Reload detached and delayed: right after resume the controller can still be in "lockdown",
   # the probe oopses and modprobe hangs in D state, which would block sleep-actions.service
   # and the whole systemd job queue (and with it every later nixos-rebuild).
-  powerManagement.resumeCommands = "${pkgs.systemd}/bin/systemd-run --no-block ${pkgs.bash}/bin/sh -c 'sleep 5; ${pkgs.kmod}/bin/modprobe btintel_pcie'";
+  # An FLR right before the probe clears the lockdown state left over from the sleep cycle.
+  powerManagement.resumeCommands = "${pkgs.systemd}/bin/systemd-run --no-block ${pkgs.bash}/bin/sh -c 'sleep 5; echo 1 > /sys/bus/pci/devices/0000:00:14.7/reset || true; ${pkgs.kmod}/bin/modprobe btintel_pcie'";
 
   # MSI's BIOS bootloader rejects Intel's generic ish_ptl.bin, so ship MSI's ISH firmware
   # under the vendor-specific name (standard CRC32 of sys_vendor) the kernel tries first.
