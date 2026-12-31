@@ -127,7 +127,7 @@ in
       # MainPID would end up pointing at this script, not the real daemon -
       # ExecStartPost's rival-detection below compares against MainPID.
       PW="$(cat "$PW_FILE")"
-      exec /run/wrappers/bin/gnome-keyring-daemon --foreground --unlock < <(printf %s "$PW")
+      exec gnome-keyring-daemon --foreground --unlock < <(printf %s "$PW")
     '';
   };
 }
