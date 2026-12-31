@@ -12,6 +12,7 @@
     plugins = with pkgs; [
       networkmanager-openvpn
       networkmanager-draytek
+      networkmanager-openconnect
     ];
     settings = {
       connectivity = {
